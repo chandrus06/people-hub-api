@@ -15,6 +15,24 @@ const timeTrackingSchema = new mongoose.Schema(
             type: Date,
             required: false,
             default: null
+        },
+        totalHours: {
+            type: String,
+            required: true,
+            default: 0
+        },
+        status:{
+            type: String,
+            required: true
+        },
+        date: {
+            type: Date,
+            required: true,
+            default: () => {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                return today;
+            }
         }
     },
     {
